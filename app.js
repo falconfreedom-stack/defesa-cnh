@@ -210,7 +210,12 @@ Código: ${code}`);
   /* ---------- Botão fixo no celular ---------- */
   const sticky = document.querySelector('.sticky');
   const quizBox = document.getElementById('diagnostico');
+  const waFloat = document.querySelector('.wa-float');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([x]) => sticky.classList.toggle('show', !x.isIntersecting && x.boundingClientRect.top < 0)).observe(quizBox);
+    new IntersectionObserver(([x]) => {
+      sticky.classList.toggle('show', !x.isIntersecting && x.boundingClientRect.top < 0);
+      // rótulo do balão some enquanto o diagnóstico está na tela, para não cobrir as opções
+      waFloat.classList.toggle('is-compact', x.isIntersecting);
+    }).observe(quizBox);
   }
 })();

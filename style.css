@@ -303,6 +303,7 @@ h2{font-size:clamp(32px,3.6vw,48px)}
 .wa-float-icon svg{width:32px;height:32px;fill:#fff}
 .wa-float-icon::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:waRing 2.6s ease-out infinite}
 @keyframes waRing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+.wa-float.is-compact .wa-float-label{opacity:0;transform:translateX(10px);pointer-events:none}
 .wa-float:hover .wa-float-icon{transform:scale(1.06)}
 .wa-float:hover .wa-float-label{transform:translateX(-3px)}
 .wa-float:focus-visible{outline:none}
